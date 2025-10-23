@@ -1,0 +1,1003 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NADA YATHRA � Premium Music Hub </title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    /* (Same styles as original - kept for brevity in this example; full styles included) */
+    :root{ --bg:#08090d; --panel:#0e1117; --panel-2:#09090e; --muted:#6b7280; --text:#f3f4f6; --text-2:#d1d5db; --brand:#06b6d4; --brand-2:#3b82f6; --accent:#f59e0b; --card:#12141a; --card-hover:#171923; --border:rgba(255,255,255,.06); --radius:16px; --shadow:0 20px 50px rgba(0,0,0,.5); --glow:0 0 40px rgba(6,182,212,.15); --success:#10b981; --danger:#ef4444; --light-bg:#f3f4f6; --light-panel:#ffffff; --light-text:#0b1220;}
+    [data-theme="light"]{ --bg:var(--light-bg); --panel:var(--light-panel); --panel-2:var(--light-panel); --text:var(--light-text); --text-2:#334155; --muted:#556071; --card:#fff; --card-hover:#f8fafc; --border:rgba(11,18,32,.06);}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse 1400px 700px at 70% -15%,rgba(6,182,212,.06),transparent 60%),radial-gradient(ellipse 1000px 600px at 30% 115%,rgba(59,130,246,.05),transparent 60%),var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;padding-bottom:120px;}
+    a{color:inherit;text-decoration:none;transition:.2s} img{display:block;max-width:100%} button{font-family:inherit}
+    .logo-img{width:44px;height:44px;border-radius:10px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.5);cursor:pointer;}
+    .app{display:grid;grid-template-columns:280px 1fr 340px;gap:24px;padding:20px;min-height:100dvh;max-width:2000px;margin:0 auto;}
+    @media(max-width:1400px){.app{grid-template-columns:260px 1fr 320px;gap:20px}} @media(max-width:1200px){.app{grid-template-columns:240px 1fr;gap:18px}.rightbar{display:none}} @media(max-width:900px){.app{grid-template-columns:1fr;padding:16px}.sidebar{position:fixed;inset:0 auto 0 0;width:300px;transform:translateX(-100%);transition:.35s cubic-bezier(.4,0,.2,1);z-index:50;box-shadow:var(--shadow)}.sidebar.open{transform:none}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:none;z-index:40}.overlay.show{display:block}}
+    .sidebar{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--border);border-radius:var(--radius);padding:20px;backdrop-filter:blur(20px);}
+    .brand{display:flex;align-items:center;gap:14px;padding:8px 12px;margin-bottom:12px;border-radius:14px;background:linear-gradient(135deg,rgba(6,182,212,.03),rgba(59,130,246,.02));}
+    .brand .brand-text h1{font-size:18px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(135deg,var(--text),var(--text-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .brand .brand-text small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;margin-top:2px;}
+    .brand .account-btn{margin-left:auto;font-size:13px;color:var(--muted);cursor:pointer;background:transparent;border:0;padding:6px 8px;border-radius:8px;}
+    .brand .account-btn:hover{color:var(--text);background:rgba(255,255,255,.03)}
+    .nav{margin-top:16px;display:flex;flex-direction:column;gap:4px}
+    .nav a{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;color:var(--text-2);font-weight:500;font-size:14px;transition:.2s cubic-bezier(.4,0,.2,1);position:relative;}
+    .nav a i{font-size:20px;color:var(--muted);transition:.2s} .nav a:hover{background:rgba(255,255,255,.04);color:var(--text);transform:translateX(4px);} .nav a:hover i{color:var(--brand)} .nav a.active{background:linear-gradient(90deg,rgba(6,182,212,.12),transparent 70%);color:var(--text);border-left:3px solid var(--brand);padding-left:11px;} .nav a.active i{color:var(--brand)}
+    .divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:16px 0;}
+    .stats-box{margin-top:16px;padding:16px;border-radius:14px;background:linear-gradient(135deg,rgba(6,182,212,.06),rgba(59,130,246,.04));border:1px solid rgba(6,182,212,.12);}
+    .stats-box h4{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--brand);margin-bottom:12px;}
+    .stat-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04);} .stat-item:last-child{border:0} .stat-item span:first-child{font-size:13px;color:var(--muted);font-weight:500} .stat-val{font-weight:700;font-size:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .topbar{display:flex;align-items:center;gap:16px;margin-bottom:20px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;backdrop-filter:blur(20px);}
+    .menu-btn{display:none;border:0;background:rgba(255,255,255,.05);color:#fff;padding:10px 12px;border-radius:10px;cursor:pointer;transition:.2s;} .menu-btn:hover{background:rgba(255,255,255,.1)} @media(max-width:900px){.menu-btn{display:inline-flex}}
+    .search{margin-left:auto;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:10px 16px;min-width:280px;transition:.2s;} .search:focus-within{background:rgba(255,255,255,.05);border-color:var(--brand);box-shadow:var(--glow);} .search i{color:var(--muted);font-size:18px} .search input{background:transparent;border:0;outline:0;color:var(--text);width:100%;font-size:14px;font-family:inherit;font-weight:500;} .search input::placeholder{color:var(--muted)}
+    .theme-toggle{margin-left:8px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--muted);font-size:18px;}
+    .content{padding:0} .section{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px;backdrop-filter:blur(20px);} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+    @media(max-width:1600px){.grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}} @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+    .card{background:var(--card);border:1px solid var(--border);padding:10px;border-radius:var(--radius);position:relative;overflow:hidden;transition:.3s cubic-bezier(.4,0,.2,1);cursor:pointer} .card:hover{background:var(--card-hover);border-color:rgba(6,182,212,.3);transform:translateY(-6px);box-shadow:var(--shadow)}
+    .thumb{position:relative;aspect-ratio:1;overflow:hidden;border-radius:12px;background:var(--panel-2);} .thumb img{width:100%;height:100%;object-fit:cover;transition:.5s cubic-bezier(.4,0,.2,1);} .card:hover .thumb img{transform:scale(1.08)}
+    .new-badge{position:absolute;top:8px;left:8px;background:linear-gradient(135deg,var(--success),#22c55e);color:#fff;font-size:10px;font-weight:700;padding:4px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.5px;box-shadow:0 2px 8px rgba(16,185,129,.4);z-index:2;animation:pulse 2s infinite;} @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+    .play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.8);width:56px;height:56px;border-radius:50%;background:rgba(6,182,212,.95);backdrop-filter:blur(10px);display:grid;place-items:center;font-size:24px;color:#fff;opacity:0;transition:.3s cubic-bezier(.4,0,.2,1);z-index:2;box-shadow:0 8px 24px rgba(6,182,212,.5);} .card:hover .play-btn{opacity:1;transform:translate(-50%,-50%) scale(1)}
+    .like-btn{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);display:grid;place-items:center;font-size:16px;color:#fff;cursor:pointer;transition:.3s cubic-bezier(.4,0,.2,1);opacity:0;} .card:hover .like-btn{opacity:1} .like-btn:hover{background:rgba(245,158,11,.9);transform:scale(1.15)} .like-btn.liked{background:var(--danger);opacity:1}
+    .card-info{padding:8px 4px} .title{margin:4px 0;font-size:14px;line-height:1.4;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical} .meta{color:var(--muted);font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .card-stats{display:flex;gap:12px;margin-top:6px;font-size:11px;color:var(--muted)} .card-stat{display:flex;align-items:center;gap:4px} .card-stat i{font-size:12px}
+    .upload-section{background:linear-gradient(135deg,rgba(6,182,212,.08),rgba(59,130,246,.06));border:2px dashed rgba(6,182,212,.25);border-radius:var(--radius);padding:28px 20px;text-align:center;margin-bottom:20px;cursor:pointer;transition:.3s cubic-bezier(.4,0,.2,1);backdrop-filter:blur(20px);position:relative} .upload-section:hover{background:linear-gradient(135deg,rgba(6,182,212,.12),rgba(59,130,246,.08));border-color:rgba(6,182,212,.4);transform:translateY(-4px);box-shadow:var(--glow)} .upload-section.dragging{background:linear-gradient(135deg,rgba(6,182,212,.2),rgba(59,130,246,.15));border-color:var(--brand)} .upload-section i{font-size:56px;background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px} .upload-section h3{margin-bottom:8px;font-size:20px;font-weight:700} .upload-section p{color:var(--muted);font-size:14px;font-weight:500} .upload-input{display:none}
+    .rightbar{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:sticky;top:20px;height:fit-content;backdrop-filter:blur(20px)}
+    .subscribe-box{padding:20px;border-radius:14px;background:linear-gradient(135deg,rgba(6,182,212,.1),rgba(59,130,246,.08));border:1px solid rgba(6,182,212,.2);margin-bottom:20px} .subscribe-box h3{font-size:18px;font-weight:700;margin-bottom:8px;color:var(--brand);letter-spacing:-.3px} .subscribe-box p{color:var(--muted);font-size:13px;font-weight:500;margin-bottom:16px} .subscriber-count{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:10px;background:rgba(0,0,0,.3);border:1px solid var(--border);margin-bottom:12px} .subscriber-count i{color:var(--brand);font-size:20px} .subscriber-count span{font-size:24px;font-weight:800;background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text} .subscriber-count small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+    .subscribe-btn{width:100%;padding:12px;border-radius:10px;border:0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;cursor:pointer;font-size:14px;transition:.3s cubic-bezier(.4,0,.2,1);box-shadow:0 4px 12px rgba(6,182,212,.3);display:flex;align-items:center;justify-content:center;gap:8px} .subscribe-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(6,182,212,.4)} .subscribe-btn.subscribed{background:linear-gradient(135deg,var(--success),#22c55e)}
+    .comment-box{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:16px} .comment-header{padding:14px 16px;background:linear-gradient(135deg,rgba(6,182,212,.1),rgba(59,130,246,.08));border-bottom:1px solid var(--border);font-weight:700;font-size:14px;color:var(--brand);letter-spacing:-.3px;display:flex;justify-content:space-between;align-items:center} .comment-count{font-size:12px;background:rgba(6,182,212,.2);padding:4px 10px;border-radius:20px}
+    .comments-list{height:280px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px} .comments-list::-webkit-scrollbar{width:6px} .comments-list::-webkit-scrollbar-track{background:rgba(255,255,255,.02)} .comments-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:10px}
+    .comment{background:rgba(255,255,255,.05);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.05)} .comment-user{display:flex;align-items:center;gap:10px;margin-bottom:8px} .comment-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;font-size:12px;color:#fff;font-weight:700} .comment-meta{flex:1} .comment-name{font-size:13px;font-weight:600;color:var(--text)} .comment-time{font-size:11px;color:var(--muted)} .comment-text{font-size:13px;color:var(--text-2);line-height:1.5}
+    .comment-input-wrap{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);background:rgba(0,0,0,.2);position:relative} .comment-input-wrap input{flex:1;padding:10px 40px 10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.4);color:var(--text);font-family:inherit;font-size:13px;font-weight:500} .comment-input-wrap input:focus{outline:0;border-color:var(--brand)} .emoji-btn{position:absolute;right:110px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--muted);font-size:18px;cursor:pointer;transition:.2s;padding:5px} .emoji-btn:hover{color:var(--brand);transform:translateY(-50%) scale(1.1)} .comment-input-wrap button{padding:10px 16px;border-radius:10px;border:0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;cursor:pointer;font-size:14px;transition:.2s;min-width:80px} .comment-input-wrap button:hover{background:linear-gradient(135deg,var(--brand-2),var(--brand))}
+    .emoji-picker{position:absolute;bottom:60px;right:12px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px;display:none;grid-template-columns:repeat(8,1fr);gap:4px;width:320px;box-shadow:var(--shadow);z-index:10} .emoji-picker.show{display:grid} .emoji-picker span{cursor:pointer;padding:8px;border-radius:8px;text-align:center;font-size:20px;transition:.2s} .emoji-picker span:hover{background:rgba(255,255,255,.1);transform:scale(1.2)}
+    .mini-player{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(180deg,var(--panel),var(--panel-2));border-top:1px solid var(--border);backdrop-filter:blur(30px);padding:12px 20px;display:flex;align-items:center;gap:16px;z-index:100;transform:translateY(100%);transition:.3s cubic-bezier(.4,0,.2,1)} .mini-player.active{transform:translateY(0)} .player-track{display:flex;align-items:center;gap:12px;flex:1;min-width:0} .player-thumb{width:56px;height:56px;border-radius:8px;background:var(--panel-2);overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.3)} .player-thumb img{width:100%;height:100%;object-fit:cover} .player-info{flex:1;min-width:0} .player-title{font-size:14px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .player-artist{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .player-controls{display:flex;align-items:center;gap:8px} .player-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid var(--border);display:grid;place-items:center;font-size:18px;color:var(--text);cursor:pointer;transition:.2s} .player-btn:hover{background:rgba(255,255,255,.1);transform:scale(1.05)} .player-btn.play{width:48px;height:48px;background:linear-gradient(135deg,var(--brand),var(--brand-2));border:0;color:#fff;font-size:20px;box-shadow:0 4px 12px rgba(6,182,212,.4)} .player-btn.play:hover{transform:scale(1.1);box-shadow:0 6px 20px rgba(6,182,212,.5)}
+    .player-extra{display:flex;align-items:center;gap:8px;margin-left:12px} .player-extra input[type=range]{width:160px}
+    .empty-state{text-align:center;padding:60px 20px;color:var(--muted)} .empty-state i{font-size:64px;margin-bottom:16px;opacity:.3} .empty-state p{font-size:14px;font-weight:500}
+    dialog{border:none;padding:0;background:transparent;max-width:720px;width:90%;max-height:90vh;overflow:visible} dialog::backdrop{background:rgba(0,0,0,.85);backdrop-filter:blur(12px)}
+    .dialog-card{background:linear-gradient(135deg,var(--panel),var(--panel-2));border:1px solid rgba(6,182,212,.2);border-radius:20px;padding:28px;box-shadow:0 25px 70px rgba(0,0,0,.7);max-height:85vh;overflow-y:auto} .dialog-card h3{margin-bottom:20px;font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .dialog-field{margin-bottom:16px} .dialog-field label{display:block;margin-bottom:8px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.3px;text-transform:uppercase} .dialog-field input, .dialog-field select, .dialog-field textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.4);color:var(--text);font-family:inherit;font-size:14px;font-weight:500;transition:.2s} .dialog-field textarea{resize:vertical;min-height:80px} .dialog-field input:focus, .dialog-field select:focus, .dialog-field textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(6,182,212,.1)}
+    .dialog-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:24px;flex-wrap:wrap} .dialog-actions button{padding:12px 24px;border-radius:10px;border:0;font-weight:700;cursor:pointer;font-size:14px;transition:.3s cubic-bezier(.4,0,.2,1)} .btn-cancel{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--border)} .btn-cancel:hover{background:rgba(255,255,255,.1)} .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 4px 12px rgba(6,182,212,.3)} .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(6,182,212,.4)}
+    .toast{position:fixed;top:20px;right:20px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);z-index:200;transform:translateX(400px);transition:.3s cubic-bezier(.4,0,.2,1);} .toast.show{transform:translateX(0)} .toast.success{border-color:var(--success);background:rgba(16,185,129,.08)} .toast.error{border-color:var(--danger);background:rgba(239,68,68,.08)} .toast i{font-size:20px} .toast.success i{color:var(--success)} .toast.error i{color:var(--danger)} .toast-text{flex:1;font-size:14px;font-weight:500;color:var(--text)}
+    .star{cursor:pointer;opacity:.45;font-size:18px} .star.active{opacity:1;color:gold} .emoji-inline button{margin-right:6px;padding:6px 8px;border-radius:8px;border:0;background:rgba(255,255,255,.03);cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="app" id="appRoot" data-theme="dark">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#">
+        <!-- profile/logo -->
+        <img class="logo-img" id="logoImg" src="/mnt/data/1760327835419-0199dbb6-d076-7eaa-af99-99c90fe707e7.png" alt="Logo" title="Click to upload profile image">
+        <div class="brand-text">
+          <h1 id="brandTitle">NADA YATHRA</h1>
+          <small id="brandSubtitle">Premium Music Hub</small>
+        </div>
+        <button class="account-btn" id="accountBtn">Account</button>
+      </a>
+
+      <nav class="nav">
+        <a class="active" href="#" data-tab="all">
+          <i class="ri-music-2-line"></i><span>All Songs</span>
+        </a>
+        <a href="#" data-tab="new"><i class="ri-sparkling-line"></i><span>New Releases</span></a>
+        <a href="#" data-tab="trending"><i class="ri-fire-line"></i><span>Trending Now</span></a>
+        <a href="#" data-tab="my-songs"><i class="ri-folder-music-line"></i><span>My Library</span></a>
+        <a href="#" data-tab="liked"><i class="ri-heart-line"></i><span>Liked Songs</span></a>
+      </nav>
+
+      <div class="divider"></div>
+
+      <div class="stats-box">
+        <h4>Live Statistics</h4>
+        <div class="stat-item">
+          <span>Total Songs</span>
+          <span class="stat-val" id="totalSongs">0</span>
+        </div>
+        <div class="stat-item">
+          <span>Total Likes</span>
+          <span class="stat-val" id="totalLikes">0</span>
+        </div>
+        <div class="stat-item">
+          <span>Total Views</span>
+          <span class="stat-val" id="totalViews">0</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main>
+      <div class="topbar">
+        <button class="menu-btn" id="menuBtn"><i class="ri-menu-3-line"></i></button>
+
+        <label class="search" for="searchInput">
+          <i class="ri-search-2-line"></i>
+          <input id="searchInput" type="search" placeholder="Search songs, artists, albums..." />
+        </label>
+
+        <div class="theme-toggle" id="themeToggle" title="Toggle theme">
+          <i id="themeIcon" class="ri-moon-line"></i>
+        </div>
+      </div>
+
+      <!-- Upload Section -->
+      <div class="upload-section" id="uploadSection">
+        <i class="ri-upload-cloud-2-line"></i>
+        <h3>Upload Your Music</h3>
+        <p>Click to add audio and optional cover image</p>
+      </div>
+
+      <!-- Content Sections -->
+      <div class="content" id="content"></div>
+    </main>
+
+    <!-- RIGHTBAR -->
+    <aside class="rightbar">
+      <div class="subscribe-box">
+        <h3>Subscribe Now</h3>
+        <p>Get latest music updates & exclusive content</p>
+        <div class="subscriber-count">
+          <i class="ri-user-heart-line"></i>
+          <div>
+            <span id="subscriberCount">0</span>
+            <small>Subscribers</small>
+          </div>
+        </div>
+        <button class="subscribe-btn" id="subscribeBtn"><i class="ri-notification-line"></i><span>Subscribe</span></button>
+      </div>
+
+      <div class="comment-box">
+        <div class="comment-header">
+          <span>Comments for</span>
+          <span class="comment-count" id="commentCount">0</span>
+        </div>
+        <div class="comments-list" id="commentsList">
+          <div class="empty-state">
+            <i class="ri-chat-3-line"></i>
+            <p>No comments yet � select a song</p>
+          </div>
+        </div>
+        <div class="comment-input-wrap">
+          <input type="text" placeholder="Add a comment..." id="commentInput" />
+          <button class="emoji-btn" id="emojiBtn"><i class="ri-emotion-happy-line"></i></button>
+          <div class="emoji-picker" id="emojiPicker">
+            <span>??</span><span>??</span><span>??</span><span>??</span>
+            <span>??</span><span>??</span><span>??</span><span>??</span>
+          </div>
+          <button id="commentBtn">Send</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mini Player -->
+  <div class="mini-player" id="miniPlayer">
+    <div class="player-track">
+      <div class="player-thumb">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2306b6d4'/%3E%3Cstop offset='100%25' style='stop-color:%233b82f6'/%3E%3C/linearGradient%3E%3Crect width='200' height='200' fill='url(%23g)'/%3E%3C/svg%3E" alt="" id="playerThumb">
+      </div>
+      <div class="player-info">
+        <div class="player-title" id="playerTitle">No track playing</div>
+        <div class="player-artist" id="playerArtist">Select a song to play</div>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button class="player-btn" id="prevBtn"><i class="ri-skip-back-line"></i></button>
+      <button class="player-btn play" id="playPauseBtn"><i class="ri-play-fill"></i></button>
+      <button class="player-btn" id="nextBtn"><i class="ri-skip-forward-line"></i></button>
+      <div class="player-extra">
+        <input type="range" id="seekRange" min="0" max="100" value="0">
+        <input type="range" id="volumeRange" min="0" max="1" step="0.01" value="1">
+        <button class="player-btn" id="muteBtn" title="Mute/unmute"><i class="ri-volume-up-line"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Dialog -->
+  <dialog id="uploadDialog">
+    <div class="dialog-card">
+      <h3>Upload Music Details</h3>
+      <form id="uploadForm">
+        <div class="dialog-field">
+          <label>Song Title *</label>
+          <input type="text" name="title" required>
+        </div>
+        <div class="dialog-field">
+          <label>Artist Name *</label>
+          <input type="text" name="artist" required>
+        </div>
+        <div class="dialog-field">
+          <label>Album</label>
+          <input type="text" name="album">
+        </div>
+
+        <!-- audio file input -->
+        <div class="dialog-field">
+          <label>Audio File *</label>
+          <input type="file" name="audio" accept="audio/*" required>
+        </div>
+
+        <!-- cover image input -->
+        <div class="dialog-field">
+          <label>Cover Image (optional)</label>
+          <input type="file" name="cover" accept="image/*">
+        </div>
+
+        <div class="dialog-field">
+          <label>Release Year</label>
+          <input type="number" name="year" min="0" placeholder="e.g. 2024">
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn-cancel" onclick="uploadDialog.close()">Cancel</button>
+          <button type="submit" class="btn-primary">Upload Song</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Account Dialog -->
+  <dialog id="accountDialog">
+    <div class="dialog-card">
+      <h3>Account</h3>
+      <form id="accountForm">
+        <div class="dialog-field">
+          <label>Your display name</label>
+          <input type="text" name="username" placeholder="Enter name to display" required>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn-cancel" onclick="accountDialog.close()">Cancel</button>
+          <button type="submit" class="btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Hidden file input for logo/profile upload -->
+  <input type="file" id="logoUpload" accept="image/*" style="display:none">
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i class="ri-checkbox-circle-line"></i>
+    <span class="toast-text" id="toastText">Success!</span>
+  </div>
+
+  <script>
+    /* ----------------------------
+       Persistence keys & IndexedDB
+       ---------------------------- */
+    const LS = {
+      songs: 'ny_songs_v2',            // metadata only (no large blobs)
+      comments: (id) => `ny_comments_${id}`,
+      reacts: (id) => `ny_reacts_${id}`,
+      rating: (id) => `ny_rating_${id}`,
+      profile: 'ny_profile_img',
+      theme: 'ny_theme',
+      subscribers: 'ny_subs',
+      sliderVolume: 'ny_volume',
+    };
+
+    // IndexedDB: DB 'ny_files', store 'files' with key 'id'
+    const IDB_NAME = 'ny_files';
+    const IDB_STORE = 'files';
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function idbPut(id, blob, meta = {}) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        const store = tx.objectStore(IDB_STORE);
+        store.put({ id, blob, meta, createdAt: Date.now() });
+        tx.oncomplete = () => { resolve(true); db.close(); };
+        tx.onerror = () => { reject(tx.error); db.close(); };
+      });
+    }
+    async function idbGet(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const store = tx.objectStore(IDB_STORE);
+        const req = store.get(id);
+        req.onsuccess = () => { resolve(req.result ? req.result.blob : null); db.close(); };
+        req.onerror = () => { reject(req.error); db.close(); };
+      });
+    }
+    async function idbDelete(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        const store = tx.objectStore(IDB_STORE);
+        const req = store.delete(id);
+        req.onsuccess = () => { resolve(true); db.close(); };
+        req.onerror = () => { reject(req.error); db.close(); };
+      });
+    }
+
+    /* ------------- Simple helpers ------------- */
+    function lsGet(key, fallback = null){
+      const v = localStorage.getItem(key);
+      if (!v) return fallback;
+      try { return JSON.parse(v); } catch(e){ return fallback; }
+    }
+    function lsSet(key, value){
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+    function showToast(message, type='success'){
+      const t = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      t.className = `toast ${type}`;
+      t.classList.add('show');
+      setTimeout(()=> t.classList.remove('show'), 2800);
+    }
+
+    /* ------------- App state ------------- */
+    const App = {
+      songs: [],            // metadata array saved to LS (audioFileId / coverFileId reference blobs in IDB)
+      blobUrls: new Map(),  // runtime map id -> objectURL (so we can revoke later)
+      likedSongs: new Set(),
+      subscribers: 0,
+      isSubscribed: false,
+      currentTab: 'all',
+      searchTerm: '',
+      currentSongId: null,
+      audio: new Audio(),
+      isPlaying: false,
+      recentPlays: [],
+      init() {
+        // theme
+        const savedTheme = localStorage.getItem(LS.theme) || 'dark';
+        document.getElementById('appRoot').setAttribute('data-theme', savedTheme);
+        document.getElementById('themeIcon').className = savedTheme === 'dark' ? 'ri-moon-line' : 'ri-sun-line';
+
+        // profile logo
+        const profile = localStorage.getItem(LS.profile);
+        if (profile) document.getElementById('logoImg').src = profile;
+
+        // load songs metadata from LS (these contain file id references)
+        this.songs = lsGet(LS.songs, []) || [];
+        this.subscribers = lsGet(LS.subscribers, 0) || 0;
+        document.getElementById('subscriberCount').textContent = this.formatNumber(this.subscribers);
+
+        // restore volume
+        const savedVol = parseFloat(localStorage.getItem(LS.sliderVolume));
+        if (!isNaN(savedVol)) {
+          this.audio.volume = savedVol;
+          document.getElementById('volumeRange').value = savedVol;
+        } else {
+          document.getElementById('volumeRange').value = this.audio.volume;
+        }
+
+        this.setupEventListeners();
+        // restore blobs -> objectURLs (async)
+        this.restoreBlobs().then(()=> {
+          this.updateStats();
+          this.renderContent();
+          this.refreshCommentsUI();
+        });
+      },
+
+      async restoreBlobs() {
+        // For each song metadata that has audioFileId / coverFileId, fetch blob from IDB and createObjectURL
+        const promises = this.songs.map(async (s) => {
+          if (s.audioFileId) {
+            try {
+              const blob = await idbGet(s.audioFileId);
+              if (blob) {
+                const url = URL.createObjectURL(blob);
+                s.audioURL = url;
+                this.blobUrls.set(s.audioFileId, url);
+              } else {
+                // fallback: if audioDataURL stored earlier
+                if (s.audioDataURL) s.audioURL = s.audioDataURL;
+              }
+            } catch (err) { /* ignore */ }
+          }
+          if (s.coverFileId) {
+            try {
+              const blob = await idbGet(s.coverFileId);
+              if (blob) {
+                const url = URL.createObjectURL(blob);
+                s.cover = url;
+                this.blobUrls.set(s.coverFileId, url);
+              }
+            } catch (err) { /* ignore */ }
+          }
+        });
+        await Promise.all(promises);
+      },
+
+      setupEventListeners() {
+        // nav tabs
+        document.querySelectorAll('.nav a').forEach(link=>{
+          link.addEventListener('click', (e)=>{
+            e.preventDefault();
+            document.querySelectorAll('.nav a').forEach(l=>l.classList.remove('active'));
+            link.classList.add('active');
+            this.currentTab = link.dataset.tab;
+            this.renderContent();
+          });
+        });
+
+        // search
+        document.getElementById('searchInput').addEventListener('input', (e)=>{
+          this.searchTerm = e.target.value.toLowerCase();
+          this.renderContent();
+        });
+
+        // upload section open dialog
+        const uploadSection = document.getElementById('uploadSection');
+        const uploadDialog = document.getElementById('uploadDialog');
+        uploadSection.addEventListener('click', ()=> uploadDialog.showModal());
+        uploadSection.addEventListener('dragover', (e)=> { e.preventDefault(); uploadSection.classList.add('dragging'); });
+        uploadSection.addEventListener('dragleave', ()=> uploadSection.classList.remove('dragging'));
+        uploadSection.addEventListener('drop', (e)=> { e.preventDefault(); uploadSection.classList.remove('dragging'); uploadDialog.showModal(); });
+
+        // upload form submit
+        document.getElementById('uploadForm').addEventListener('submit', async (e)=>{
+          e.preventDefault();
+          await this.handleUpload(e.target);
+        });
+
+        // subscribe
+        document.getElementById('subscribeBtn').addEventListener('click', ()=> this.toggleSubscribe());
+
+        // comment send
+        document.getElementById('commentBtn').addEventListener('click', ()=> this.addComment());
+        document.getElementById('commentInput').addEventListener('keypress', (e)=> {
+          if (e.key === 'Enter') { e.preventDefault(); this.addComment(); }
+        });
+
+        // emoji picker
+        const emojiBtn = document.getElementById('emojiBtn');
+        const emojiPicker = document.getElementById('emojiPicker');
+        emojiBtn.addEventListener('click', (e)=> { e.stopPropagation(); emojiPicker.classList.toggle('show'); });
+        document.addEventListener('click', ()=> emojiPicker.classList.remove('show'));
+        emojiPicker.querySelectorAll('span').forEach(s=> s.addEventListener('click', ()=>{
+          const input = document.getElementById('commentInput');
+          input.value += s.textContent;
+          input.focus();
+        }));
+
+        // menu mobile
+        document.getElementById('menuBtn').addEventListener('click', ()=>{
+          document.getElementById('sidebar').classList.toggle('open');
+          document.getElementById('overlay').classList.toggle('show');
+        });
+        document.getElementById('overlay').addEventListener('click', ()=>{
+          document.getElementById('sidebar').classList.remove('open');
+          document.getElementById('overlay').classList.remove('show');
+        });
+
+        // play/pause main mini button
+        document.getElementById('playPauseBtn').addEventListener('click', ()=> this.togglePlayPause());
+        document.getElementById('prevBtn').addEventListener('click', ()=> this.playPrev());
+        document.getElementById('nextBtn').addEventListener('click', ()=> this.playNext());
+
+        // seek + volume
+        const seek = document.getElementById('seekRange');
+        seek.addEventListener('input', ()=> {
+          const pct = parseFloat(seek.value);
+          if (!isNaN(pct) && this.audio.duration) {
+            this.audio.currentTime = (pct/100) * this.audio.duration;
+          }
+        });
+        this.audio.addEventListener('timeupdate', ()=> {
+          if (this.audio.duration) {
+            const pct = (this.audio.currentTime / this.audio.duration) * 100;
+            seek.value = pct;
+          }
+        });
+
+        document.getElementById('volumeRange').addEventListener('input', (e)=>{
+          const v = parseFloat(e.target.value);
+          this.audio.volume = v;
+          localStorage.setItem(LS.sliderVolume, v);
+          document.getElementById('muteBtn').innerHTML = v === 0 ? '<i class="ri-volume-mute-line"></i>' : '<i class="ri-volume-up-line"></i>';
+        });
+        document.getElementById('muteBtn').addEventListener('click', ()=>{
+          if (this.audio.muted) {
+            this.audio.muted = false;
+            document.getElementById('muteBtn').innerHTML = '<i class="ri-volume-up-line"></i>';
+            document.getElementById('volumeRange').value = this.audio.volume;
+          } else {
+            this.audio.muted = true;
+            document.getElementById('muteBtn').innerHTML = '<i class="ri-volume-mute-line"></i>';
+            document.getElementById('volumeRange').value = 0;
+          }
+        });
+
+        // account dialog
+        document.getElementById('accountBtn').addEventListener('click', ()=> document.getElementById('accountDialog').showModal());
+        document.getElementById('accountForm').addEventListener('submit', (e)=> {
+          e.preventDefault();
+          const name = new FormData(e.target).get('username').trim();
+          if (!name) return;
+          document.getElementById('brandSubtitle').textContent = name;
+          document.getElementById('accountDialog').close();
+          showToast('Profile name saved', 'success');
+        });
+
+        // logo upload (profile pic) - click logo to upload
+        const logoImg = document.getElementById('logoImg');
+        const logoUpload = document.getElementById('logoUpload');
+        logoImg.addEventListener('click', ()=> logoUpload.click());
+        logoUpload.addEventListener('change', (e)=> {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ()=> {
+            document.getElementById('logoImg').src = reader.result;
+            try { localStorage.setItem(LS.profile, reader.result); showToast('Profile image saved', 'success'); } catch (err) {
+              alert('Image too large for LocalStorage. Use smaller image.');
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // theme toggle
+        document.getElementById('themeToggle').addEventListener('click', ()=> {
+          const root = document.getElementById('appRoot');
+          const cur = root.getAttribute('data-theme') || 'dark';
+          const next = cur === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          document.getElementById('themeIcon').className = next === 'dark' ? 'ri-moon-line' : 'ri-sun-line';
+          localStorage.setItem(LS.theme, next);
+        });
+
+        // logo image drag-n-drop to change (also opens file selector)
+        logoImg.addEventListener('dragover', (e)=> { e.preventDefault(); });
+        logoImg.addEventListener('drop', (e)=> {
+          e.preventDefault();
+          const f = e.dataTransfer.files[0];
+          if (f) {
+            const r = new FileReader();
+            r.onload = ()=> {
+              logoImg.src = r.result;
+              localStorage.setItem(LS.profile, r.result);
+              showToast('Profile image saved', 'success');
+            };
+            r.readAsDataURL(f);
+          }
+        });
+
+        // cleanup objectURLs on unload
+        window.addEventListener('beforeunload', ()=> {
+          this.blobUrls.forEach((url)=> {
+            try { URL.revokeObjectURL(url); } catch(e){}
+          });
+        });
+      },
+
+      /* ------------- Upload handling (now saves blobs to IndexedDB) ------------- */
+      async handleUpload(form) {
+        const fd = new FormData(form);
+        const audioFile = fd.get('audio');
+        if (!audioFile || audioFile.size === 0) { showToast('Attach audio file', 'error'); return; }
+
+        const coverFile = fd.get('cover');
+
+        const id = Date.now();
+        const audioFileId = `audio_${id}`;
+        const coverFileId = coverFile && coverFile.size ? `cover_${id}` : null;
+
+        // Save blobs to IDB
+        try {
+          // audio
+          await idbPut(audioFileId, audioFile, { originalName: audioFile.name, size: audioFile.size, type: audioFile.type });
+          // cover
+          if (coverFileId) {
+            await idbPut(coverFileId, coverFile, { originalName: coverFile.name, size: coverFile.size, type: coverFile.type });
+          }
+        } catch (err) {
+          console.error('IDB save error', err);
+          showToast('Failed to store files in IndexedDB', 'error');
+          return;
+        }
+
+        // create immediate objectURLs for UI (runtime)
+        const audioURL = URL.createObjectURL(audioFile);
+        if (coverFileId) {
+          const coverURL = URL.createObjectURL(coverFile);
+          // store runtime url in map to revoke later if needed
+          this.blobUrls.set(coverFileId, coverURL);
+        }
+        this.blobUrls.set(audioFileId, audioURL);
+
+        const newSong = {
+          id,
+          title: fd.get('title') || 'Untitled',
+          artist: fd.get('artist') || 'Unknown',
+          album: fd.get('album') || '',
+          year: fd.get('year') || '',
+          likes: 0,
+          views: 0,
+          comments: 0,
+          isNew: true,
+          uploadDate: new Date().toISOString(),
+          coverFileId: coverFileId,
+          audioFileId,
+          audioURL, // runtime objectURL for playback
+          cover: coverFileId ? this.blobUrls.get(coverFileId) : '',
+          audioName: audioFile.name,
+        };
+
+        // Keep small-audio dataURL fallback (if under 1 MB) for extra resilience
+        if (audioFile.size <= 1024 * 1024) {
+          try { newSong.audioDataURL = await fileToDataURL(audioFile); } catch(e){ }
+        }
+        if (coverFile && coverFile.size <= 512 * 1024) {
+          try { newSong.coverDataURL = await fileToDataURL(coverFile); } catch(e){ }
+        }
+
+        this.songs.unshift(newSong);
+        lsSet(LS.songs, this.songs);
+        document.getElementById('uploadDialog').close();
+        form.reset();
+        showToast('Song uploaded and saved (persistent)', 'success');
+        this.updateStats();
+        this.renderContent();
+      },
+
+      /* ------------- Render content ------------- */
+      renderContent() {
+        const content = document.getElementById('content');
+        let filtered = [...this.songs];
+
+        if (this.searchTerm) {
+          filtered = filtered.filter(s => (s.title||'').toLowerCase().includes(this.searchTerm) || (s.artist||'').toLowerCase().includes(this.searchTerm));
+        }
+
+        if (this.currentTab === 'new') filtered = filtered.filter(s => s.isNew);
+        else if (this.currentTab === 'liked') filtered = filtered.filter(s => this.likedSongs.has(s.id));
+        else if (this.currentTab === 'trending') filtered = filtered.filter(s => s.views >= 1).sort((a,b)=>b.views-a.views);
+        else if (this.currentTab === 'my-songs') filtered = this.recentPlays.map(id => this.songs.find(s=>s.id===id)).filter(Boolean);
+
+        const html = `
+          <div class="section">
+            <div class="section-header"><h2>${this.getTabTitle()}</h2></div>
+            ${filtered.length === 0 ? '<div class="empty-state"><i class="ri-music-2-line"></i><p>No songs available. Upload your first song!</p></div>' :
+              `<div class="grid">${filtered.map(s => this.createSongCardHTML(s)).join('')}</div>`
+            }
+          </div>
+        `;
+        content.innerHTML = html;
+        this.setupCardListeners();
+      },
+
+      getTabTitle() {
+        const titles = { all: 'All Songs', trending: 'Trending Now', new: 'New Releases', 'my-songs': 'My Library', liked: 'Liked Songs' };
+        return titles[this.currentTab] || 'Music';
+      },
+
+      createSongCardHTML(song) {
+        const isLiked = this.likedSongs.has(song.id);
+        const isNew = song.isNew && this.isNewRelease(song.uploadDate);
+        const imgSrc = song.cover ? song.cover : (song.coverDataURL ? song.coverDataURL : `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3ClinearGradient id='g${song.id}' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23${Math.floor(Math.random()*16777215).toString(16)}'/%3E%3Cstop offset='100%25' style='stop-color:%23${Math.floor(Math.random()*16777215).toString(16)}'/%3E%3C/linearGradient%3E%3Crect width='200' height='200' fill='url(%23g${song.id})'/%3E%3C/svg%3E`);
+        return `
+          <div class="card" data-id="${song.id}">
+            <div class="thumb">
+              ${isNew ? '<span class="new-badge">New</span>' : ''}
+              <img src="${imgSrc}" alt="${escapeHtml(song.title)}">
+              <button class="like-btn ${isLiked ? 'liked' : ''}" data-id="${song.id}">
+                <i class="ri-heart-${isLiked ? 'fill' : 'line'}"></i>
+              </button>
+              <button class="play-btn" data-id="${song.id}">
+                <i class="ri-play-fill"></i>
+              </button>
+            </div>
+            <div class="card-info">
+              <div class="title">${escapeHtml(song.title)}</div>
+              <div class="meta">${escapeHtml(song.artist)}${song.year ? ' � ' + song.year : ''}</div>
+              <div class="card-stats">
+                <span class="card-stat"><i class="ri-heart-line"></i> ${this.formatNumber(song.likes)}</span>
+                <span class="card-stat"><i class="ri-eye-line"></i> ${this.formatNumber(song.views)}</span>
+                <span class="card-stat"><i class="ri-download-2-line"></i> <a href="#" class="download-link" data-id="${song.id}">Download</a></span>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      setupCardListeners() {
+        // Like buttons
+        document.querySelectorAll('.like-btn').forEach(btn => {
+          btn.addEventListener('click', (e)=>{
+            e.stopPropagation();
+            const id = Number(btn.dataset.id);
+            this.toggleLike(id, btn);
+          });
+        });
+        // Play buttons
+        document.querySelectorAll('.play-btn').forEach(btn => {
+          btn.addEventListener('click', (e)=>{
+            e.stopPropagation();
+            const id = Number(btn.dataset.id);
+            this.playSongById(id);
+          });
+        });
+        // Card click to view / select
+        document.querySelectorAll('.card').forEach(card=>{
+          card.addEventListener('click', ()=>{
+            const id = Number(card.dataset.id);
+            this.selectSong(id);
+          });
+        });
+        // download links
+        document.querySelectorAll('.download-link').forEach(a=>{
+          a.addEventListener('click', (e)=>{
+            e.preventDefault();
+            const id = Number(a.dataset.id);
+            this.downloadSongById(id);
+          });
+        });
+      },
+
+      /* ------------- Actions ------------- */
+      toggleLike(id, btn){
+        const song = this.songs.find(s=>s.id===id);
+        if (!song) return;
+        if (this.likedSongs.has(id)) {
+          this.likedSongs.delete(id);
+          song.likes = Math.max(0, song.likes - 1);
+          btn.classList.remove('liked');
+          btn.querySelector('i').classList.replace('ri-heart-fill','ri-heart-line');
+        } else {
+          this.likedSongs.add(id);
+          song.likes++;
+          btn.classList.add('liked');
+          btn.querySelector('i').classList.replace('ri-heart-line','ri-heart-fill');
+        }
+        lsSet(LS.songs, this.songs);
+        this.updateStats();
+        this.renderContent();
+      },
+
+      selectSong(id){
+        const song = this.songs.find(s=>s.id===id);
+        if (!song) return;
+        this.currentSongId = id;
+        // update rightbar comment header
+        const header = document.querySelector('.comment-header span:first-child');
+        header.textContent = `Comments for "${song.title}"`;
+        // show comments for this song
+        this.refreshCommentsUI();
+        // set mini player info
+        document.getElementById('playerTitle').textContent = song.title;
+        document.getElementById('playerArtist').textContent = song.artist;
+        if (song.cover) document.getElementById('playerThumb').src = song.cover;
+      },
+
+      playSongById(id){
+        const song = this.songs.find(s=>s.id===id);
+        if (!song) return;
+        // increment views
+        song.views = (song.views || 0) + 1;
+        lsSet(LS.songs, this.songs);
+        this.totalViews = (this.totalViews || 0) + 1;
+
+        // manage recent plays
+        const idx = this.recentPlays.indexOf(id);
+        if (idx !== -1) this.recentPlays.splice(idx,1);
+        this.recentPlays.unshift(id);
+        if (this.recentPlays.length > 50) this.recentPlays.length = 50;
+
+        this.selectSong(id);
+
+        // load audio source into single Audio instance
+        const src = song.audioDataURL ? song.audioDataURL : song.audioURL;
+        if (src) {
+          // stop current, revoke previous objectURL if needed
+          this.audio.pause();
+          this.audio.src = src;
+          this.audio.load();
+          this.audio.play().then(()=> {
+            this.isPlaying = true;
+            document.getElementById('miniPlayer').classList.add('active');
+            const icon = document.getElementById('playPauseBtn').querySelector('i');
+            icon.className = 'ri-pause-fill';
+            showToast(`Playing: ${song.title}`, 'success');
+          }).catch(err=>{
+            showToast('Playback failed: ' + (err.message || err), 'error');
+          });
+        } else {
+          showToast('Audio file missing', 'error');
+        }
+        this.updateStats();
+        this.renderContent();
+      },
+
+      togglePlayPause(){
+        if (!this.audio.src) {
+          if (this.songs.length > 0) { this.playSongById(this.songs[0].id); return; }
+          else { showToast('No songs to play', 'error'); return; }
+        }
+        if (this.audio.paused) {
+          this.audio.play().then(()=> {
+            this.isPlaying = true;
+            document.getElementById('playPauseBtn').querySelector('i').className = 'ri-pause-fill';
+          }).catch(err=> showToast('Playback failed: ' + err.message, 'error'));
+        } else {
+          this.audio.pause();
+          this.isPlaying = false;
+          document.getElementById('playPauseBtn').querySelector('i').className = 'ri-play-fill';
+        }
+      },
+
+      playPrev(){
+        if (!this.currentSongId) return;
+        const idx = this.songs.findIndex(s=>s.id===this.currentSongId);
+        if (idx > 0) this.playSongById(this.songs[idx-1].id);
+      },
+      playNext(){
+        if (!this.currentSongId) return;
+        const idx = this.songs.findIndex(s=>s.id===this.currentSongId);
+        if (idx < this.songs.length - 1) this.playSongById(this.songs[idx+1].id);
+      },
+
+      async downloadSongById(id){
+        const song = this.songs.find(s=>s.id===id);
+        if (!song) return;
+        const desiredName = `${song.title} - ${song.artist} [Nada Yathra .Lk].mp3`;
+
+        // if stored in IDB, fetch blob then download
+        if (song.audioFileId) {
+          try {
+            const blob = await idbGet(song.audioFileId);
+            if (blob) {
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url; a.download = desiredName; document.body.appendChild(a); a.click(); a.remove();
+              URL.revokeObjectURL(url);
+              showToast('Download started', 'success');
+              return;
+            }
+          } catch (err) {
+            console.error(err);
+            showToast('Download failed (IDB)', 'error');
+            return;
+          }
+        }
+
+        // fallback: audioDataURL or audioURL
+        if (song.audioDataURL) {
+          const a = document.createElement('a');
+          a.href = song.audioDataURL; a.download = desiredName; document.body.appendChild(a); a.click(); a.remove();
+          showToast('Download started', 'success');
+          return;
+        }
+        if (song.audioURL && song.audioURL.startsWith('blob:')) {
+          try {
+            const res = await fetch(song.audioURL);
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = desiredName; document.body.appendChild(a); a.click(); a.remove();
+            URL.revokeObjectURL(url);
+            showToast('Download started', 'success');
+            return;
+          } catch (err) { showToast('Download failed', 'error'); return; }
+        }
+
+        // last resort: open remote url
+        if (song.audioURL && (song.audioURL.startsWith('http') || song.audioURL.startsWith('/'))) {
+          const a = document.createElement('a'); a.href = song.audioURL; a.target = '_blank'; a.rel = 'noopener'; a.click();
+          showToast('Opened audio URL; server may restrict cross-origin downloads.', 'error');
+          return;
+        }
+        showToast('No downloadable audio available', 'error');
+      },
+
+      addComment(){
+        const text = document.getElementById('commentInput').value.trim();
+        if (!text) return;
+        if (!this.currentSongId) { showToast('Select a song first', 'error'); return; }
+        const key = LS.comments(this.currentSongId);
+        const arr = lsGet(key, []);
+        arr.unshift({ id: Date.now(), user: 'You', text, time: new Date().toLocaleString() });
+        lsSet(key, arr);
+        document.getElementById('commentInput').value = '';
+        this.refreshCommentsUI();
+        showToast('Comment added', 'success');
+      },
+
+      refreshCommentsUI(){
+        const list = document.getElementById('commentsList');
+        const count = document.getElementById('commentCount');
+        if (!this.currentSongId) {
+          list.innerHTML = '<div class="empty-state"><i class="ri-chat-3-line"></i><p>No comments yet � select a song</p></div>';
+          count.textContent = 0;
+          return;
+        }
+        const arr = lsGet(LS.comments(this.currentSongId), []);
+        count.textContent = arr.length;
+        if (!arr.length) {
+          list.innerHTML = '<div class="empty-state"><i class="ri-chat-3-line"></i><p>No comments yet � be the first</p></div>';
+          return;
+        }
+        list.innerHTML = arr.map(c=>`
+          <div class="comment">
+            <div class="comment-user">
+              <div class="comment-avatar">${escapeHtml((c.user||'U')[0])}</div>
+              <div class="comment-meta">
+                <div class="comment-name">${escapeHtml(c.user)}</div>
+                <div class="comment-time">${escapeHtml(c.time)}</div>
+              </div>
+            </div>
+            <div class="comment-text">${escapeHtml(c.text)}</div>
+          </div>
+        `).join('');
+      },
+
+      updateStats(){
+        document.getElementById('totalSongs').textContent = this.songs.length;
+        document.getElementById('totalLikes').textContent = this.songs.reduce((s, x) => s + (x.likes||0), 0);
+        document.getElementById('totalViews').textContent = this.formatNumber(this.songs.reduce((s, x) => s + (x.views||0), 0));
+      },
+
+      toggleSubscribe(){
+        this.isSubscribed = !this.isSubscribed;
+        if (this.isSubscribed) { this.subscribers++; document.getElementById('subscribeBtn').classList.add('subscribed'); document.getElementById('subscribeBtn').innerHTML = '<i class="ri-check-line"></i><span>Subscribed</span>'; showToast('Subscribed', 'success'); }
+        else { this.subscribers = Math.max(0, this.subscribers-1); document.getElementById('subscribeBtn').classList.remove('subscribed'); document.getElementById('subscribeBtn').innerHTML = '<i class="ri-notification-line"></i><span>Subscribe</span>'; showToast('Unsubscribed', 'error'); }
+        lsSet(LS.subscribers, this.subscribers);
+        document.getElementById('subscriberCount').textContent = this.formatNumber(this.subscribers);
+      },
+
+      isNewRelease(dateStr){ if (!dateStr) return false; const sevenDaysAgo = Date.now() - 7*24*60*60*1000; return new Date(dateStr).getTime() > sevenDaysAgo; },
+
+      formatNumber(num){
+        if (num >= 1000000000) return (num/1000000000).toFixed(1) + 'B';
+        if (num >= 1000000) return (num/1000000).toFixed(1) + 'M';
+        if (num >= 1000) return (num/1000).toFixed(1) + 'K';
+        return String(num);
+      }
+    };
+
+    /* ------------- Utilities ------------- */
+    function escapeHtml(s = '') {
+      return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+    }
+    function fileToDataURL(file){
+      return new Promise((resolve, reject)=>{
+        const r = new FileReader();
+        r.onload = ()=> resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    /* ------------- Init ------------- */
+    document.addEventListener('DOMContentLoaded', ()=> {
+      App.init();
+
+      // attach audio ended behavior
+      App.audio.addEventListener('ended', ()=> { App.playNext(); });
+
+      // Seed example songs only if empty (optional)
+      if (App.songs.length === 0) {
+        const seed = [
+          { id: 1, title: 'Salli', artist: 'Sarith and Surith', year: '2024', likes: 0, views: 0, cover: '', audioURL: 'songs/salli-sarith-and-surith.mp3', audioName: 'salli-sarith-and-surith.mp3', uploadDate: new Date().toISOString() },
+          { id: 2, title: 'Sample Song 2', artist: 'Artist B', year: '2024', likes: 0, views: 0, cover: '', audioURL: 'songs/sample2.mp3', audioName: 'sample2.mp3', uploadDate: new Date().toISOString() }
+        ];
+        App.songs = seed;
+        lsSet(LS.songs, App.songs);
+        App.updateStats();
+        App.renderContent();
+      }
+    });
+  </script>
+</body>
+</html>
